@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Soil Monitor — Painel de Monitoramento</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="topbar">
+        <div class="brand">
+            <div class="brand-mark">
+                <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2c-3 3-3 8 0 11 3-3 3-8 0-11Z"/>
+                    <path d="M12 13v9"/>
+                    <path d="M8 22h8"/>
+                </svg>
+            </div>
+            <div class="brand-text">
+                <h1>Smart Soil Monitor</h1>
+                <p>Monitoramento inteligente do solo · Lote 04</p>
+            </div>
+        </div>
+        <div class="live-pill">
+            <span class="live-dot"></span>
+            Sensor conectado
+        </div>
+    </div>
+
+    <div class="hero">
+        <div class="hero-status">
+            <div class="status-ring" id="statusRing">
+                <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" id="statusIcon">
+                    <path d="M20 6 9 17l-5-5"/>
+                </svg>
+            </div>
+            <div class="hero-status-text">
+                <div class="eyebrow">Status geral do solo</div>
+                <h2 id="statusGeral" style="color:var(--green)">Saudável</h2>
+                <p id="problema">Todos os parâmetros dentro da faixa ideal.</p>
+            </div>
+        </div>
+
+        <div></div>
+
+        <div class="hero-moisture">
+            <div class="eyebrow">Umidade atual</div>
+            <div class="value" id="umidade">70<span>%</span></div>
+        </div>
+    </div>
+
+    <div class="section-label">Leituras dos sensores</div>
+
+    <div class="sensors-grid">
+
+        <div class="sensor-card">
+            <div class="sensor-head">
+                <div class="sensor-name">
+                    <div class="sensor-icon" style="background:#E3F1FB">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#2C7DB0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2.5s6 7 6 11.5a6 6 0 1 1-12 0c0-4.5 6-11.5 6-11.5Z"/>
+                        </svg>
+                    </div>
+                    Umidade do solo
+                </div>
+                <div class="tag verde" id="tagUmidade">IDEAL</div>
+            </div>
+            <div class="sensor-value" id="umidadeDetalhe">70<small> %</small></div>
+            <div class="range-track">
+                <div class="range-fill" id="fillUmidade" style="width:60%"></div>
+                <div class="range-marker" id="markerUmidade" style="left:70%;background:var(--green)"></div>
+            </div>
+            <div class="range-labels"><span>0%</span><span>Ideal: 60–100%</span><span>100%</span></div>
+        </div>
+
+        <div class="sensor-card">
+            <div class="sensor-head">
+                <div class="sensor-name">
+                    <div class="sensor-icon" style="background:#E6F2EA">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#1C7C4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22V12M12 12c0-4 2-7 6-8-1 4-2 8-6 8Zm0 0C12 8 10 5 6 4c1 4 2 8 6 8Z"/>
+                        </svg>
+                    </div>
+                    Nitrogênio (N)
+                </div>
+                <div class="tag verde" id="tagN">IDEAL</div>
+            </div>
+            <div class="sensor-value" id="nitrogenio">120<small> mg/kg</small></div>
+            <div class="range-track">
+                <div class="range-fill" id="fillN" style="width:67%"></div>
+                <div class="range-marker" id="markerN" style="left:80%;background:var(--green)"></div>
+            </div>
+            <div class="range-labels"><span>0</span><span>Ideal: ≥100 mg/kg</span><span>150+</span></div>
+        </div>
+
+        <div class="sensor-card">
+            <div class="sensor-head">
+                <div class="sensor-name">
+                    <div class="sensor-icon" style="background:#EAE6FB">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#6C4FCC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="M12 7v10M7 12h10"/>
+                        </svg>
+                    </div>
+                    Fósforo (P)
+                </div>
+                <div class="tag verde" id="tagP">IDEAL</div>
+            </div>
+            <div class="sensor-value" id="fosforo">50<small> mg/kg</small></div>
+            <div class="range-track">
+                <div class="range-fill" id="fillP" style="width:50%"></div>
+                <div class="range-marker" id="markerP" style="left:62%;background:var(--green)"></div>
+            </div>
+            <div class="range-labels"><span>0</span><span>Ideal: ≥40 mg/kg</span><span>80+</span></div>
+        </div>
+
+        <div class="sensor-card">
+            <div class="sensor-head">
+                <div class="sensor-name">
+                    <div class="sensor-icon" style="background:#FBF1E1">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#D98E2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2 4 7v10l8 5 8-5V7l-8-5Z"/>
+                        </svg>
+                    </div>
+                    Potássio (K)
+                </div>
+                <div class="tag verde" id="tagK">IDEAL</div>
+            </div>
+            <div class="sensor-value" id="potassio">150<small> mg/kg</small></div>
+            <div class="range-track">
+                <div class="range-fill" id="fillK" style="width:62%"></div>
+                <div class="range-marker" id="markerK" style="left:75%;background:var(--green)"></div>
+            </div>
+            <div class="range-labels"><span>0</span><span>Ideal: ≥120 mg/kg</span><span>200+</span></div>
+        </div>
+
+    </div>
+
+    <div class="chart-card">
+        <div class="chart-head">
+            <h3>Histórico de umidade</h3>
+            <span>Últimas leituras · atualização contínua</span>
+        </div>
+        <svg id="chartSvg" viewBox="0 0 760 200" width="100%" height="200" preserveAspectRatio="none"></svg>
+        <div class="legend">
+            <div class="legend-item"><span class="legend-dot" style="background:#1C7C4D"></span>Umidade do solo</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#D98E2E;opacity:0.6"></span>Faixa ideal mínima (60%)</div>
+        </div>
+    </div>
+
+    <div class="alerts-card">
+        <h3>Alertas ativos</h3>
+        <div id="alertas"></div>
+    </div>
+
+    <footer>
+        Última atualização: <strong id="hora">--:--:--</strong> · Dados simulados para demonstração
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
